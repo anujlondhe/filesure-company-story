@@ -1,4 +1,4 @@
-# A Company’s Story — FileSure Take-Home Project
+# A Company’s Story - FileSure Take-Home Project
 
 A responsive, zero-dependency web page that turns raw Indian company JSON filings into a clear financial story a business owner, CA, or lawyer can understand in a minute.
 
