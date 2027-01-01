@@ -31,6 +31,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: var(--font);
       background: var(--bg);
@@ -131,47 +132,6 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
-    /* How it works strip */
-    details.pipeline-strip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    details.pipeline-strip summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    details.pipeline-strip summary::-webkit-details-marker { display: none; }
-    .pipeline-steps {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-    }
-    .step-pill {
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .step-arrow { color: var(--text-light); font-weight: 700; }
-
     /* Cards */
     .card {
       background: var(--surface);
@@ -180,6 +140,7 @@
       box-shadow: var(--shadow);
       padding: 20px;
       margin-bottom: 18px;
+      scroll-margin-top: 16px;
     }
     .card-header {
       display: flex;
@@ -209,7 +170,10 @@
       padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid transparent;
+      text-decoration: none;
     }
+    a.badge { cursor: pointer; transition: filter 0.15s ease, transform 0.1s ease; }
+    a.badge:hover { filter: brightness(0.95); transform: translateY(-1px); }
     .badge-blue { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
     .badge-green { background: var(--green-soft); color: var(--green); border-color: #a7f3d0; }
     .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
@@ -225,6 +189,38 @@
       background: var(--bg);
       border-left: 3px solid var(--primary);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* Chart Footnotes / Tick Marks */
+    .chart-footnotes {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: #92400e;
+      display: grid;
+      gap: 6px;
+    }
+    .chart-footnotes-title {
+      font-weight: 700;
+      color: #78350f;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .chart-footnote-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .tick-mark {
+      font-family: var(--mono);
+      font-weight: 800;
+      color: #b45309;
+      flex-shrink: 0;
     }
 
     /* Action Checklist */
@@ -247,6 +243,34 @@
       color: #1e40af;
       display: grid;
       gap: 6px;
+    }
+
+    /* Closing Key Highlights Grid */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    @media (max-width: 680px) { .highlights-grid { grid-template-columns: 1fr; } }
+    .highlight-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .highlight-tile-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .highlight-tile-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     /* Alert */
@@ -278,7 +302,12 @@
       border-radius: var(--radius);
       padding: 14px 16px;
       box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.15s ease, transform 0.1s ease;
     }
+    a.kpi-card:hover { border-color: var(--primary); transform: translateY(-1px); }
     .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-light); margin-bottom: 4px; }
     .kpi-value { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
     .kpi-sub { font-size: 11px; color: var(--text-light); margin-top: 3px; }
@@ -303,14 +332,8 @@
     .toggle-label input { accent-color: var(--amber); width: 15px; height: 15px; cursor: pointer; }
 
     /* Chart Container */
-    .chart-box {
-      position: relative;
-      width: 100%;
-      height: 320px;
-    }
-    @media (max-width: 560px) {
-      .chart-box { height: 260px; }
-    }
+    .chart-box { position: relative; width: 100%; height: 320px; }
+    @media (max-width: 560px) { .chart-box { height: 260px; } }
     .chart-empty {
       padding: 40px 20px;
       text-align: center;
@@ -320,13 +343,9 @@
       border: 1px dashed var(--border);
       border-radius: var(--radius-sm);
     }
-    .chart-legend-note {
-      font-size: 12px;
-      color: var(--text-light);
-      margin-top: 10px;
-    }
+    .chart-legend-note { font-size: 12px; color: var(--text-light); margin-top: 10px; }
 
-    /* Table */
+    /* Tables */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
@@ -346,41 +365,33 @@
     tr:last-child td { border-bottom: none; }
     .mono { font-family: var(--mono); font-size: 12px; }
 
-    /* Timeline */
-    .fy-group {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      margin-bottom: 10px;
-      overflow: hidden;
+    /* Expandable FY Timeline Table */
+    .fy-summary-row { cursor: pointer; transition: background 0.12s ease; }
+    .fy-summary-row:hover { background: var(--surface-muted); }
+    .fy-summary-row.expanded { background: var(--primary-soft); }
+    .fy-chevron {
+      display: inline-block;
+      transition: transform 0.15s ease;
+      font-size: 11px;
+      color: var(--text-light);
+      margin-right: 6px;
     }
-    .fy-header {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      background: var(--bg);
-      border: none;
-      cursor: pointer;
-      font-family: var(--font);
-      text-align: left;
-      gap: 10px;
-    }
-    .fy-header:hover { background: var(--surface-muted); }
-    .fy-title { font-size: 14px; font-weight: 700; color: var(--text); }
-    .fy-body { padding: 6px 14px 12px; border-top: 1px solid var(--border); display: none; }
-    .fy-group.open .fy-body { display: block; }
+    .fy-summary-row.expanded .fy-chevron { transform: rotate(90deg); color: var(--primary); }
+    .fy-detail-row { display: none; background: var(--bg); }
+    .fy-detail-row.open { display: table-row; }
+    .fy-detail-cell { padding: 12px 16px; border-bottom: 1px solid var(--border); }
 
     .event-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px dashed var(--border);
       font-size: 13px;
     }
-    .event-row:last-child { border-bottom: none; }
+    .event-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .event-row:first-child { padding-top: 2px; }
     .event-main { flex: 1; min-width: 220px; }
     .event-title { font-weight: 600; color: var(--text); }
     .event-detail { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
@@ -479,7 +490,7 @@
       <div class="brand">
         <div class="brand-mark">F</div>
         <div>
-          <div class="brand-title">FileSure </div>
+          <div class="brand-title">FileSure · A Company's Story</div>
           <div class="brand-sub">Turn raw company filings into a clear financial story</div>
         </div>
       </div>
@@ -491,24 +502,6 @@
         <button type="button" class="btn btn-primary" id="openModalBtn">Try / Test JSON</button>
       </div>
     </header>
-
-    <details class="pipeline-strip">
-      <summary>
-        <span>How this report is built (transparent, rule-based checks)</span>
-        <span style="font-size:12px;color:var(--primary);">Show steps ▾</span>
-      </summary>
-      <div class="pipeline-steps">
-        <span class="step-pill">1. Parse raw JSON</span>
-        <span class="step-arrow">→</span>
-        <span class="step-pill">2. Standardize dates &amp; INR units</span>
-        <span class="step-arrow">→</span>
-        <span class="step-pill">3. Merge duplicates &amp; pick revised accounts</span>
-        <span class="step-arrow">→</span>
-        <span class="step-pill">4. Flag gaps, typos &amp; loan date mismatches</span>
-        <span class="step-arrow">→</span>
-        <span class="step-pill">5. Plain-English summary</span>
-      </div>
-    </details>
 
     <main id="appRoot"></main>
 
@@ -553,7 +546,7 @@
        1. Sample Dataset
        ========================================================================= */
     const SAMPLE_DATA = {
-      note: "This company and every figure are made up.",
+      
       company: "Tarangini Packaging Private Limited",
       filings: [
         { id: "S1001", form: "Incorporation", filed: "2016-07-11", financial_year: null, directors: ["Meera Joshi", "Arvind Rao"], capital_inr: 100000 },
@@ -579,7 +572,7 @@
     };
 
     /* =========================================================================
-       2. XSS Escaping Helper
+       2. Helpers (XSS Escaping & Statutory Form Mapping)
        ========================================================================= */
     function escapeHTML(value) {
       if (value === null || value === undefined) return "";
@@ -589,6 +582,18 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function getMCAFormHint(formName) {
+      const f = (formName || "").toLowerCase();
+      if (f === "accounts") return "AOC-4";
+      if (f === "annual return") return "MGT-7";
+      if (f === "loan registered") return "CHG-1";
+      if (f === "loan repaid") return "CHG-4";
+      if (f === "share allotment") return "PAS-3";
+      if (f === "director joined" || f === "director left") return "DIR-12";
+      if (f === "incorporation") return "INC / SPICe+";
+      return null;
     }
 
     /* =========================================================================
@@ -901,7 +906,7 @@
               message: `FY ${curr.financialYear} (${curr.filingId}) is labeled "${curr.unitReported}" (revenue ${curr.revenueReported}), ~100× smaller than adjacent years.`,
               action: "Flagged with an interactive toggle to compare raw vs. 100× corrected preview."
             });
-            verifyActions.push(`FY ${curr.financialYear} (${curr.filingId}): check the signed balance sheet/P&L PDF to confirm whether ${curr.revenueReported} is Crores or Lakhs.`);
+            verifyActions.push(`FY ${curr.financialYear} (${curr.filingId}, AOC-4): check the signed balance sheet/P&L PDF to confirm whether ${curr.revenueReported} is Crores or Lakhs.`);
           }
         }
       }
@@ -938,10 +943,10 @@
               severity: "high",
               category: "Missing financial year",
               filingIds: [],
-              message: `No Accounts filing found for FY ${missingFY}.`,
+              message: `No Accounts (AOC-4) filing found for FY ${missingFY}.`,
               action: "Inserted an explicit gap on the chart so multi-year jumps aren't misread as YoY."
             });
-            verifyActions.push(`FY ${missingFY}: confirm whether Accounts were filed late under another SRN/CIN or are genuinely missing.`);
+            verifyActions.push(`FY ${missingFY}: confirm whether AOC-4 Accounts were filed late under another SRN/CIN or are genuinely missing.`);
           }
         }
       }
@@ -1039,11 +1044,46 @@
       const missingCount = financials.filter((f) => f.isMissing).length;
       const highCount = parsed.stats.highSeverityCount;
 
-      return `${parsed.company} tracks ${valid.length} financial years of Accounts data (${first.financialYear} to ${latest.financialYear}). ` +
+      return `${parsed.company} tracks ${valid.length} financial years of Accounts (AOC-4) data (${first.financialYear} to ${latest.financialYear}). ` +
         `In FY ${latest.financialYear}, revenue (money in) stood at ${formatMoney(latest.revenueINR)} (${latest.filingId}) with a ${latest.profitINR >= 0 ? "net profit" : "net loss"} of ${formatMoney(Math.abs(latest.profitINR || 0))}${margin !== null ? ` (${margin}% net margin)` : ""}. ` +
         (highCount > 0 || missingCount > 0
-          ? `Automated checks flagged ${parsed.stats.issuesCount} data quality ${parsed.stats.issuesCount === 1 ? "issue" : "issues"} (${highCount} high-priority${missingCount ? `, including ${missingCount} missing FY` : ""}) - review the checklist and audit table below before relying on raw figures.`
+          ? `Automated checks flagged ${parsed.stats.issuesCount} data quality ${parsed.stats.issuesCount === 1 ? "issue" : "issues"} (${highCount} high-priority${missingCount ? `, including ${missingCount} missing FY` : ""}) — review the timeline, audit table, and closing checklist below.`
           : `All ${parsed.stats.cleanCount} filings passed consistency checks with no high-priority anomalies detected.`);
+    }
+
+    function buildChartFootnotesHTML(financials) {
+      const notes = [];
+      financials.forEach((f) => {
+        if (f.isMissing) {
+          notes.push(`
+            <div class="chart-footnote-item">
+              <span class="tick-mark">[†]</span>
+              <span><strong>FY ${escapeHTML(f.financialYear)} — Missing data:</strong> No Accounts (AOC-4) filing was present in the JSON. The shaded band prevents misreading a multi-year gap as ₹0 revenue or a direct year-over-year jump. <em>Flagged as High Priority in the audit table below.</em></span>
+            </div>
+          `);
+        } else if (f.unknownUnit) {
+          notes.push(`
+            <div class="chart-footnote-item">
+              <span class="tick-mark">[?]</span>
+              <span><strong>FY ${escapeHTML(f.financialYear)} (${escapeHTML(f.filingId)}) — Unrecognized unit:</strong> Currency unit could not be mapped to rupees/lakhs/crores, so bars are withheld rather than guessed.</span>
+            </div>
+          `);
+        } else if (f.suspectedUnitError) {
+          notes.push(`
+            <div class="chart-footnote-item">
+              <span class="tick-mark">[*]</span>
+              <span><strong>FY ${escapeHTML(f.financialYear)} (${escapeHTML(f.filingId)}) — Suspected unit mislabeling:</strong> Reported as ₹${escapeHTML(f.revenueReported)} ${escapeHTML(f.unitReported)}, which is ~100× smaller than adjacent years. Highlighted in amber; use the toggle above to preview 100× (crores) alignment pending verification against the signed PDF balance sheet.</span>
+            </div>
+          `);
+        }
+      });
+      if (!notes.length) return "";
+      return `
+        <div class="chart-footnotes" role="note" aria-label="Chart discrepancy notes">
+          <div class="chart-footnotes-title">Chart Notes &amp; Discrepancy Tick Marks</div>
+          ${notes.join("")}
+        </div>
+      `;
     }
 
     function mountChart(financials) {
@@ -1058,7 +1098,12 @@
       const div = state.displayUnit === "crores" ? 10000000 : 100000;
       const unitLabel = state.displayUnit === "crores" ? "₹ Cr" : "₹ L";
 
-      const labels = financials.map((f) => `${f.financialYear}${f.isMissing ? " (missing)" : f.suspectedUnitError ? "*" : ""}`);
+      const labels = financials.map((f) => {
+        if (f.isMissing) return `${f.financialYear} [†]`;
+        if (f.unknownUnit) return `${f.financialYear} [?]`;
+        if (f.suspectedUnitError) return `${f.financialYear} [*]`;
+        return f.financialYear;
+      });
       const revData = financials.map((f) => (f.isMissing || f.unknownUnit || f.revenueINR === null ? null : +(f.revenueINR / div).toFixed(2)));
       const profData = financials.map((f) => (f.isMissing || f.unknownUnit || f.profitINR === null ? null : +(f.profitINR / div).toFixed(2)));
       const revColors = financials.map((f) => (f.suspectedUnitError && !f.adjustedApplied ? "#d97706" : "#1d4ed8"));
@@ -1090,7 +1135,7 @@
             ctx.font = "700 10px -apple-system, BlinkMacSystemFont, sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText(f.isMissing ? "MISSING" : "UNIT?", centerX, (chartArea.top + chartArea.bottom) / 2);
+            ctx.fillText(f.isMissing ? "MISSING †" : "UNIT? ?", centerX, (chartArea.top + chartArea.bottom) / 2);
             ctx.restore();
           });
         }
@@ -1128,7 +1173,7 @@
             tooltip: {
               callbacks: {
                 label(ctx) {
-                  if (ctx.raw === null) return `${ctx.dataset.label}: Missing / unavailable`;
+                  if (ctx.raw === null) return `${ctx.dataset.label}: Missing / unavailable (see chart note)`;
                   return `${ctx.dataset.label}: ₹${ctx.raw.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${state.displayUnit === "crores" ? "Cr" : "L"}`;
                 }
               }
@@ -1170,6 +1215,74 @@
       }
       if (typeof f.note === "string" && f.note.trim()) bits.push(`Note: ${escapeHTML(f.note)}`);
       return bits.join(" · ");
+    }
+
+    function toggleFYRow(rowId) {
+      const summary = document.getElementById(`summary-${rowId}`);
+      const detail = document.getElementById(`detail-${rowId}`);
+      if (!summary || !detail) return;
+      summary.classList.toggle("expanded");
+      detail.classList.toggle("open");
+    }
+
+    function buildKeyHighlightsHTML(parsed, financials) {
+      const valid = financials.filter((f) => !f.isMissing && f.revenueINR !== null);
+      const first = valid[0];
+      const latest = valid[valid.length - 1];
+      const margin = latest && latest.revenueINR > 0 && latest.profitINR !== null
+        ? ((latest.profitINR / latest.revenueINR) * 100).toFixed(1)
+        : null;
+      const missingYears = financials.filter((f) => f.isMissing).map((f) => f.financialYear);
+      const hasLoan = parsed.filings.some((f) => /loan/i.test(f.form));
+      const hasShareAllotment = parsed.filings.some((f) => /share allotment/i.test(f.form));
+      const hasDirectorChange = parsed.filings.some((f) => /director (joined|left)/i.test(f.form));
+
+      return `
+        <section class="card" id="summarySection">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Key Highlights &amp; Summary</h2>
+              <div class="card-desc">Executive takeaway structured for CAs, lawyers, investors, and business owners.</div>
+            </div>
+          </div>
+          <div class="highlights-grid">
+            <div class="highlight-tile">
+              <div class="highlight-tile-label">Financial Trajectory</div>
+              <div class="highlight-tile-text">
+                ${first && latest
+                  ? `Revenue moved from <strong>${escapeHTML(formatMoney(first.revenueINR))}</strong> (FY ${escapeHTML(first.financialYear)}) to <strong>${escapeHTML(formatMoney(latest.revenueINR))}</strong> (FY ${escapeHTML(latest.financialYear)}), with latest net margin at <strong>${margin !== null ? `${margin}%` : "N/A"}</strong>.`
+                  : `No complete multi-year Accounts (AOC-4) revenue figures were available in this JSON.`}
+              </div>
+            </div>
+            <div class="highlight-tile">
+              <div class="highlight-tile-label">Statutory Compliance &amp; Gaps</div>
+              <div class="highlight-tile-text">
+                ${missingYears.length > 0
+                  ? `Missing Accounts (AOC-4) filing${missingYears.length > 1 ? "s" : ""} for <strong>FY ${escapeHTML(missingYears.join(", FY "))}</strong>. Confirm late filings or SRN mismatches before certifying historical trends.`
+                  : `Continuous year-by-year Accounts (AOC-4) coverage across all reported financial years.`}
+              </div>
+            </div>
+            <div class="highlight-tile">
+              <div class="highlight-tile-label">Capital, Debt &amp; Governance</div>
+              <div class="highlight-tile-text">
+                ${[
+                  hasShareAllotment ? "Equity raised via share allotment (PAS-3)" : null,
+                  hasLoan ? "Debt charge filings present (CHG-1 / CHG-4)" : null,
+                  hasDirectorChange ? "Board composition changes recorded (DIR-12)" : null
+                ].filter(Boolean).join(" · ") || "Standard incorporation and annual compliance filings on record."}
+              </div>
+            </div>
+            <div class="highlight-tile">
+              <div class="highlight-tile-label">Data Reliability Verdict</div>
+              <div class="highlight-tile-text">
+                ${parsed.stats.highSeverityCount > 0
+                  ? `<strong>Action required (${parsed.stats.highSeverityCount} high-priority ${parsed.stats.highSeverityCount === 1 ? "flag" : "flags"}):</strong> Cross-check flagged source filings (unit mislabeling, missing FY, or loan date contradictions) against signed MCA PDFs before relying on figures for valuation or legal due diligence.`
+                  : `<strong>High confidence:</strong> All ${parsed.stats.cleanCount} unique filings passed automated consistency and date-order checks with zero high-priority contradictions.`}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
     }
 
     function render() {
@@ -1219,7 +1332,7 @@
       const verifyHTML = parsed.verifyActions && parsed.verifyActions.length > 0
         ? `
           <section class="verify-box" aria-label="What to verify next">
-            <div class="verify-title">What to Verify Next (For CAs, Lawyers &amp; Owners)</div>
+            <div class="verify-title">What to Verify Next (Actionable Checklist for CAs, Lawyers &amp; Owners)</div>
             <ul class="verify-list">
               ${parsed.verifyActions.map((act) => `<li>${escapeHTML(act)}</li>`).join("")}
             </ul>
@@ -1245,34 +1358,55 @@
       const chartSectionContent = financials.length > 0
         ? `
           <div class="chart-box"><canvas id="revProfitChart"></canvas></div>
-          <div class="chart-legend-note">Note: Shaded <strong>MISSING</strong> years mean no filing was present in the JSON—they do not mean ₹0 revenue. * Amber revenue bars indicate a suspected unit mislabeling.</div>
+          <div class="chart-legend-note">Indian FY (Apr–Mar). See tick marks below for any missing years or unit discrepancies.</div>
+          ${buildChartFootnotesHTML(financials)}
         `
-        : `<div class="chart-empty">No Accounts filings are available in this dataset to chart revenue and profit trends.</div>`;
+        : `<div class="chart-empty">No Accounts (AOC-4) filings are available in this dataset to chart revenue and profit trends.</div>`;
 
-      const timelineHTML = visibleGroups.map(([fy, items], i) => `
-        <div class="fy-group ${i < 2 ? "open" : ""}">
-          <button type="button" class="fy-header" onclick="this.parentElement.classList.toggle('open')">
-            <span class="fy-title">FY ${escapeHTML(fy)}</span>
-            <span class="badge badge-neutral">${items.length} ${items.length === 1 ? "filing" : "filings"}</span>
-          </button>
-          <div class="fy-body">
-            ${items.map((item) => `
-              <div class="event-row">
-                <div class="event-main">
-                  <div class="event-title">
-                    ${escapeHTML(item.form)} <span class="mono" style="color:var(--text-light);font-weight:500;">${escapeHTML(item.id)}</span>
-                    ${item.superseded ? `<span class="badge badge-neutral">Superseded by ${escapeHTML(item.supersededBy)}</span>` : ""}
-                    ${item.fyInferred ? `<span class="badge badge-blue">FY inferred</span>` : ""}
-                    ${item.anomalies.map((a) => `<span class="badge badge-red">${escapeHTML(a)}</span>`).join(" ")}
+      const timelineTableRowsHTML = visibleGroups.map(([fy, items], i) => {
+        const rowId = `fy-${startIdx + i}`;
+        const formTypes = [...new Set(items.map((x) => {
+          const hint = getMCAFormHint(x.form);
+          return hint ? `${x.form} (${hint})` : x.form;
+        }))].slice(0, 3).map(escapeHTML).join(", ");
+        const extra = [...new Set(items.map((x) => x.form))].length > 3 ? "…" : "";
+        const hasFlags = items.some((x) => x.anomalies.length > 0 || x.unknownUnit);
+        return `
+          <tr class="fy-summary-row" id="summary-${rowId}" onclick="toggleFYRow('${rowId}')">
+            <td style="white-space:nowrap;font-weight:700;">
+              <span class="fy-chevron">▸</span>FY ${escapeHTML(fy)}
+            </td>
+            <td style="white-space:nowrap;">
+              <span class="badge badge-neutral">${items.length} ${items.length === 1 ? "filing" : "filings"}</span>
+              ${hasFlags ? `<span class="badge badge-red" style="margin-left:4px;">Flagged</span>` : ""}
+            </td>
+            <td style="color:var(--text-muted);">${formTypes}${extra}</td>
+          </tr>
+          <tr class="fy-detail-row" id="detail-${rowId}">
+            <td colspan="3" class="fy-detail-cell">
+              ${items.map((item) => {
+                const hint = getMCAFormHint(item.form);
+                return `
+                  <div class="event-row">
+                    <div class="event-main">
+                      <div class="event-title">
+                        ${escapeHTML(item.form)}
+                        ${hint ? `<span class="badge badge-neutral" style="font-weight:500;">${escapeHTML(hint)}</span>` : ""}
+                        <span class="mono" style="color:var(--text-light);font-weight:500;">${escapeHTML(item.id)}</span>
+                        ${item.superseded ? `<span class="badge badge-neutral">Superseded by ${escapeHTML(item.supersededBy)}</span>` : ""}
+                        ${item.fyInferred ? `<span class="badge badge-blue">FY inferred</span>` : ""}
+                        ${item.anomalies.map((a) => `<span class="badge badge-red">${escapeHTML(a)}</span>`).join(" ")}
+                      </div>
+                      <div class="event-detail">${describeFiling(item)}</div>
+                    </div>
+                    <div class="event-date">${escapeHTML(item.filedISO || item.filedRaw || "Undated")}</div>
                   </div>
-                  <div class="event-detail">${describeFiling(item)}</div>
-                </div>
-                <div class="event-date">${escapeHTML(item.filedISO || item.filedRaw || "Undated")}</div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `).join("");
+                `;
+              }).join("")}
+            </td>
+          </tr>
+        `;
+      }).join("");
 
       root.innerHTML = `
         ${warningsHTML}
@@ -1280,16 +1414,14 @@
         <section class="card">
           <h1 class="company-name">${escapeHTML(parsed.company)}</h1>
           <div class="badges">
-            <span class="badge badge-blue">${parsed.stats.cleanCount.toLocaleString()} unique filings</span>
-            <span class="badge ${parsed.stats.highSeverityCount > 0 ? "badge-amber" : "badge-green"}">
-              ${parsed.stats.issuesCount} data ${parsed.stats.issuesCount === 1 ? "issue" : "issues"} flagged
-            </span>
+            <a href="#timelineSection" class="badge badge-blue" title="Jump to year-by-year filing timeline">${parsed.stats.cleanCount.toLocaleString()} unique filings ↘</a>
+            <a href="#issuesSection" class="badge ${parsed.stats.highSeverityCount > 0 ? "badge-amber" : "badge-green"}" title="Jump to data quality audit table">
+              ${parsed.stats.issuesCount} data ${parsed.stats.issuesCount === 1 ? "issue" : "issues"} flagged ↘
+            </a>
             ${parsed.datasetNote ? `<span class="badge badge-neutral">${escapeHTML(parsed.datasetNote)}</span>` : ""}
           </div>
           <p class="story-summary">${escapeHTML(buildExecutiveStory(parsed, financials))}</p>
         </section>
-
-        ${verifyHTML}
 
         <section class="kpi-grid" aria-label="Key metrics">
           <div class="kpi-card">
@@ -1311,23 +1443,23 @@
             </div>
             <div class="kpi-sub">${latest ? `FY ${escapeHTML(latest.financialYear)}` : "—"}</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Unique Filings</div>
+          <a href="#timelineSection" class="kpi-card">
+            <div class="kpi-label">Unique Filings ↘</div>
             <div class="kpi-value">${parsed.stats.cleanCount.toLocaleString()}</div>
             <div class="kpi-sub">from ${parsed.stats.rawCount.toLocaleString()} raw rows</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Issues Found</div>
+          </a>
+          <a href="#issuesSection" class="kpi-card">
+            <div class="kpi-label">Issues Found ↘</div>
             <div class="kpi-value ${parsed.stats.highSeverityCount > 0 ? "negative" : ""}">${parsed.stats.issuesCount}</div>
             <div class="kpi-sub">${parsed.stats.highSeverityCount} high priority</div>
-          </div>
+          </a>
         </section>
 
         <section class="card">
           <div class="card-header">
             <div>
               <h2 class="card-title">Revenue &amp; Profit by Financial Year</h2>
-              <div class="card-desc">Indian Financial Year (April–March). Missing years appear explicitly as shaded bands.</div>
+              <div class="card-desc">Indian Financial Year (April–March). Missing years and suspected unit mismatches are explicitly marked.</div>
             </div>
             ${hasSuspected ? `
               <label class="toggle-label">
@@ -1339,7 +1471,37 @@
           ${chartSectionContent}
         </section>
 
-        <section class="card">
+        <!-- INFORMATION: Year-by-Year Filing Timeline (Above Hidden Data Problems) -->
+        <section class="card" id="timelineSection">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Year-by-Year Filing Timeline</h2>
+              <div class="card-desc">Click any financial year row to expand its filings. Includes MCA form mapping (AOC-4, MGT-7, CHG-1/4, PAS-3, DIR-12).</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:160px;">Financial Year</th>
+                  <th style="width:180px;">Filings</th>
+                  <th>Included Forms</th>
+                </tr>
+              </thead>
+              <tbody>${timelineTableRowsHTML}</tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>Showing page ${state.timelinePage} of ${totalPages} (${groupEntries.length} financial years)</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" id="prevPageBtn" ${state.timelinePage <= 1 ? "disabled" : ""}>Previous</button>
+              <button type="button" class="btn btn-sm" id="nextPageBtn" ${state.timelinePage >= totalPages ? "disabled" : ""}>Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROBLEM STATEMENT: Hidden Data Problems & How We Handled Them -->
+        <section class="card" id="issuesSection">
           <div class="card-header">
             <div>
               <h2 class="card-title">Hidden Data Problems &amp; How We Handled Them</h2>
@@ -1361,22 +1523,11 @@
           </div>
         </section>
 
-        <section class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Year-by-Year Filing Timeline</h2>
-              <div class="card-desc">Grouped by Indian Financial Year (April–March) with pagination for large files.</div>
-            </div>
-          </div>
-          ${timelineHTML}
-          <div class="pagination">
-            <span>Showing page ${state.timelinePage} of ${totalPages} (${groupEntries.length} financial years)</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn btn-sm" id="prevPageBtn" ${state.timelinePage <= 1 ? "disabled" : ""}>Previous</button>
-              <button type="button" class="btn btn-sm" id="nextPageBtn" ${state.timelinePage >= totalPages ? "disabled" : ""}>Next</button>
-            </div>
-          </div>
-        </section>
+        <!-- SOLUTION: Actionable Verification Checklist -->
+        ${verifyHTML}
+
+        <!-- CLOSING SUMMARY: Key Highlights -->
+        ${buildKeyHighlightsHTML(parsed, financials)}
       `;
 
       mountChart(financials);
